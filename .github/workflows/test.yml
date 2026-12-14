@@ -1,0 +1,22 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-tur fonts-dejavu-core
+      - run: pip install ".[dev]"
+      - run: ruff check src tests
+      - run: python examples/prepare.py
+      - run: pytest --cov=layoutmind
+        env:
+          TESSDATA_PREFIX: ${{ github.workspace }}/data
+          LAYOUTMIND_BENCH: ${{ github.workspace }}/data
+      - run: layoutmind --version
+

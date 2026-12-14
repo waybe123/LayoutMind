@@ -1,0 +1,24 @@
+[build-system]
+requires=["setuptools>=69","wheel"]
+build-backend="setuptools.build_meta"
+
+[project]
+name="layoutmind"
+version="1.0.0"
+description="A local document intelligence toolkit featuring OCR, document layout analysis, reading-order reconstruction, table extraction, structured document parsing, and reproducible extraction benchmarks."
+requires-python=">=3.10"
+readme="README.md"
+license={file="LICENSE"}
+dependencies=['opencv-python-headless', 'pillow', 'pypdfium2', 'tesserocr>=2.13', 'reportlab', 'rapidfuzz', 'numpy', 'psutil']
+
+[project.optional-dependencies]
+dev=["pytest-cov","ruff","matplotlib","build"]
+
+[project.scripts]
+layoutmind="layoutmind.cli:main"
+
+[tool.setuptools.package-data]
+layoutmind=["*.txt"]
+
+[tool.ruff.lint]
+select=["E4","E7","E9","F"]
